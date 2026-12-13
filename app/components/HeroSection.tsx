@@ -138,13 +138,20 @@ const HeroSection = () => {
           </div>
 
           <div className="flex md:flex-col gap-4">
-            {[FaLinkedinIn, FaGithub, FaTwitter, FaFacebookF].map((Icon, i) => (
-              <a 
-                key={i} 
-                href="#" 
-                className="w-12 h-12 flex items-center justify-center rounded-full bg-white/5 text-gray-400 hover:bg-red-600 hover:text-white transition-all duration-300"
+            {[
+              { icon: <FaGithub />, link: "https://github.com/Sneara0", color: "hover:bg-gray-800" },
+              { icon: <FaLinkedinIn />, link: "https://linkedin.com/in/sneara-parvin-aa0a4b285/", color: "hover:bg-blue-600" },
+              { icon: <FaFacebookF />, link: "https://facebook.com/sneyara.parabhina/", color: "hover:bg-blue-700" },
+              { icon: <FaEnvelope />, link: "mailto:snearaparvin.cse@gmail.com", color: "hover:bg-red-600" },
+            ].map((social, idx) => (
+              <a
+                key={idx}
+                href={social.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`w-12 h-12 flex items-center justify-center rounded-full bg-white/5 border border-white/10 text-white transition-all duration-300 transform hover:-translate-y-2 ${social.color}`}
               >
-                <Icon size={18} />
+                {social.icon}
               </a>
             ))}
           </div>
