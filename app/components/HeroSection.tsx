@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useRef } from "react";
 import Link from "next/link";
 import { useTypewriter, Cursor } from "react-simple-typewriter";
@@ -113,11 +114,14 @@ const HeroSection = () => {
           {/* Profile Image (Replace with your actual image path) */}
           <div className="relative w-64 h-64 md:w-80 md:h-80 z-20">
             <div className="absolute inset-0 bg-red-600/20 blur-[80px] rounded-full"></div>
-            <img 
-              src="c:\Users\USER\Desktop\sneara..jfif" 
-              alt="Sneara" 
-              className="w-full h-full object-contain grayscale hover:grayscale-0 transition-all duration-700"
-            />
+            <Image
+              src="/images/sneara.jfif"
+              alt="Sneara Parvin"
+              fill
+              priority
+              sizes="(max-width: 768px) 16rem, 20rem"
+              className="object-contain grayscale hover:grayscale-0 transition-all duration-700"
+/>
           </div>
         </motion.div>
 
